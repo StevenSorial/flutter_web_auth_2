@@ -96,11 +96,11 @@ class AuthenticationManagementActivity : ComponentActivity() {
 
             // Set ephemeral browsing if requested and supported
             if (preferEphemeral) {
-                try {
+                if (targetPackage == null || (targetPackage != null && doesSupportEphemeral(targetPackage!!))) {
                     intentBuilder.setEphemeralBrowsingEnabled(true)
                     Log.d(LOG_TAG, "Ephemeral browsing enabled")
-                } catch (e: Exception) {
-                    Log.w(LOG_TAG, "Failed to enable ephemeral browsing: ${e.message}")
+                } else {
+                    Log.w(LOG_TAG, "Ephemeral browsing is not supported by target package: $targetPackage v${getTargetMajorVersion()}.")
                 }
             }
 
@@ -119,7 +119,7 @@ class AuthenticationManagementActivity : ComponentActivity() {
                     Log.d(LOG_TAG, "Using custom scheme: $callbackScheme")
                     intent.launch(this, authLauncher, authenticationUri, callbackScheme)
                 }
-            } catch (e: android.content.ActivityNotFoundException){
+            } catch (e: android.content.ActivityNotFoundException) {
                 Log.e(LOG_TAG, "Failed to start authentication. No browser available (Activity not found)")
                 val callback = FlutterWebAuth2Plugin.callbacks[callbackScheme]
                 callback?.error("NO_BROWSER", "No valid browser available for authentication.", e.message)
@@ -137,10 +137,15 @@ class AuthenticationManagementActivity : ComponentActivity() {
         finish()
     }
 
+    private fun getTargetMajorVersion(): Int? {
+        if (targetPackage == null) return null
+        return getInstalledVersion(targetPackage!!)?.substringBefore(".")?.toIntOrNull() ?: 0
+    }
+
     fun shouldUseAuthTabs(): Boolean {
 
         if (!preferEphemeral || targetPackage == null) return true
-        val packageMajorVersion = getInstalledVersion(targetPackage!!)?.substringBefore(".")?.toIntOrNull() ?: 0
+        val packageMajorVersion = getTargetMajorVersion()!!
         Log.d(LOG_TAG, "Chosen package: $targetPackage with version: $packageMajorVersion")
 
         val chromePackages = setOf(

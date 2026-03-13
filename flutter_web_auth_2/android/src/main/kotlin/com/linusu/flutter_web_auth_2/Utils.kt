@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.browser.customtabs.CustomTabsClient
 
 object PackageNames {
     const val CHROME_STABLE = "com.android.chrome"
@@ -41,5 +42,31 @@ fun Context.getPackagesForIntent(intent: Intent): List<String> {
         return list.map { it.activityInfo.packageName }
     } catch (_: Exception) {
         return emptyList()
+    }
+}
+
+fun Context.doesSupportCustomTabs(packageName: String): Boolean {
+    try {
+        val value = CustomTabsClient.getPackageName(
+            this,
+            arrayListOf(packageName),
+            true
+        )
+        return value == packageName
+    } catch (_: Exception) {
+        return false
+    }
+}
+
+fun Context.doesSupportEphemeral(packageName: String): Boolean {
+    if (!doesSupportCustomTabs(packageName)) return false
+    try {
+        val value = CustomTabsClient.isEphemeralBrowsingSupported(
+            this,
+            packageName
+        )
+        return value
+    } catch (_: Exception) {
+        return false
     }
 }

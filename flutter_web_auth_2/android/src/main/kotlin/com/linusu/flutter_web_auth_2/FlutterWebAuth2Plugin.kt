@@ -101,7 +101,7 @@ class FlutterWebAuth2Plugin(
         val selectedPackage = (options["customTabsPackageOrder"] as? Iterable<*>)
             ?.mapNotNull { (it as? String)?.trim() }
             ?.filter { it.isNotEmpty() }
-            ?.firstOrNull { isSupportCustomTabs(it) }
+            ?.firstOrNull { context.doesSupportCustomTabs(it) }
 
         if (selectedPackage != null) {
             return selectedPackage
@@ -113,7 +113,7 @@ class FlutterWebAuth2Plugin(
             return defaultBrowserSupported
         }
         // Check installed browser
-        val matchedBrowser = getInstalledBrowsers().firstOrNull { isSupportCustomTabs(it) }
+        val matchedBrowser = getInstalledBrowsers().firstOrNull { context.doesSupportCustomTabs(it) }
 
         // Don't fall back to Chrome here. It is not installed anyway because it would already be in matchedBrowser.
         // Instead, fall back to null so we can use the system backup (if one is available).
@@ -152,14 +152,5 @@ class FlutterWebAuth2Plugin(
             addAll(others)
             addAll(pushToEnd)
         }
-    }
-
-    private fun isSupportCustomTabs(packageName: String): Boolean {
-        val value = CustomTabsClient.getPackageName(
-            context!!,
-            arrayListOf(packageName),
-            true
-        )
-        return value == packageName
     }
 }
