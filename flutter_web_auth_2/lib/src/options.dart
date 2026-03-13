@@ -50,13 +50,19 @@ const _defaultLandingPage = '''
 class FlutterWebAuth2Options {
   /// Construct an instance and specify the wanted options.
   const FlutterWebAuth2Options({
+    /// {@macro flutter_web_auth_2.preferEphemeral}
     bool? preferEphemeral,
     this.debugOrigin,
+    /// {@macro flutter_web_auth_2.intentFlags}
     int? intentFlags,
     this.windowName,
+    /// {@macro flutter_web_auth_2.timeout}
     int? timeout,
+    /// {@macro flutter_web_auth_2.landingPageHtml}
     String? landingPageHtml,
+    /// {@macro flutter_web_auth_2.silentAuth}
     bool? silentAuth,
+    /// {@macro flutter_web_auth_2.useWebview}
     bool? useWebview,
     this.httpsHost,
     this.httpsPath,
@@ -84,9 +90,12 @@ class FlutterWebAuth2Options {
           customTabsPackageOrder: json['customTabsPackageOrder'],
         );
 
+  /// {@template flutter_web_auth_2.preferEphemeral}
   /// **Only has an effect on iOS, Android and macOS!**
+  /// **The Android effect is not guaranteed, as it depends on the browser's support for this feature!**
   /// If this is `true`, an ephemeral web browser session
   /// will be used where possible.
+  /// {@endtemplate}
   final bool preferEphemeral;
 
   /// **Only has an effect on Web!**
@@ -95,12 +104,14 @@ class FlutterWebAuth2Options {
   /// domain (e.g. local testing).
   final String? debugOrigin;
 
+  /// {@template flutter_web_auth_2.intentFlags}
   /// **Only has an effect on Android!**
   /// Can be used to configure the intent flags for the custom tabs intent.
   /// Possible values can be found
   /// [here](https://developer.android.com/reference/android/content/Intent#setFlags(int))
   /// or by using the flags from the `Flag` class from
   /// [android_intent_plus](https://pub.dev/packages/android_intent_plus).
+  /// {@endtemplate}
   final int intentFlags;
 
   /// **Only has an effect on Web!**
@@ -109,18 +120,23 @@ class FlutterWebAuth2Options {
   /// possible parameter values.
   final String? windowName;
 
+  /// {@template flutter_web_auth_2.timeout}
   /// **Only has an effect on Linux, Web, and Windows!**
   /// Can be used to specify a timeout in seconds when the authentication shall
   /// be deemed unsuccessful. An error will be thrown in order to abort the
   /// authentication process.
+  /// {@endtemplate}
   final int timeout;
 
+  /// {@template flutter_web_auth_2.landingPageHtml}
   /// **Only has an effect on Linux and Windows with [useWebview] = `false`!**
   /// Can be used to customise the landing page which tells the user that the
   /// authentication was successful. It is the literal HTML source code which
   /// will be displayed using a `HttpServer`.
+  /// {@endtemplate}
   final String landingPageHtml;
 
+  /// {@template flutter_web_auth_2.silentAuth}
   /// **Only has an effect on Web!**
   /// When set to `true`, the authentication URL will be loaded in a hidden
   /// `iframe` instead of opening a new window or tab. This is primarily used
@@ -131,14 +147,17 @@ class FlutterWebAuth2Options {
   /// interaction. IT IS YOUR RESPONSIBILITY TO MAKE SURE THAT THE URL IS SANE
   /// AND DOES NOT CAUSE ANY HARM. IFRAMES CAN BE EXPLOITED IN MANY WAYS BY
   /// MALICIOUS ATTACKERS!
+  /// {@endtemplate}
   final bool silentAuth;
 
+  /// {@template flutter_web_auth_2.useWebview}
   /// **Only has an effect on Linux and Windows!**
   /// When set to `true`, use the new Webview implementation.
   /// When set to `false`, the old approach using an internal server is being
   /// used in order to fetch the HTTP result. When using the internal server,
   /// please keep in mind that you cannot choose any callback URL scheme, as
   /// described in https://github.com/ThexXTURBOXx/flutter_web_auth_2/issues/25
+  /// {@endtemplate}
   final bool useWebview;
 
   /// **Only has an effect on Android, iOS, Linux, macOS, and Windows!**
